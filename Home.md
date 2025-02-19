@@ -1,6 +1,6 @@
 Para nosotros: Paso a paso o a cumplir qsyo
 
-### Tareas del Científico de Datos
+
 
 - **Análisis Exploratorio de Datos (EDA):**
   - Realizar un perfilamiento de los datos (calidad, distribución, valores faltantes).
@@ -16,6 +16,20 @@ Para nosotros: Paso a paso o a cumplir qsyo
     - **Herramientas:** Scikit-learn (TF-IDF, CountVectorizer), Transformers (BERT embeddings).
     - **Desafíos:** Seleccionar la mejor técnica de vectorización y manejar el desbalanceo de clases.
 
+
+- **Preparación de Datos:**
+  - Automatizar la limpieza y transformación de datos mediante pipelines.
+  - Implementar scripts para la extracción y carga de datos (ETL).
+    - **Herramientas:** Python (Pandas, Scikit-learn Pipelines).
+    - **Desafíos:** Garantizar que los pipelines sean eficientes y escalables.
+
+- **Implementación de un Algoritmo:**
+  - Implementar un algoritmo no visto en clase (ej: BERT, Random Forest).
+  - Evaluar el modelo y comparar los resultados.
+    - **Herramientas:** Transformers (BERT con PyTorch/TensorFlow).
+    - **Desafíos:** Manejar la complejidad computacional de modelos avanzados.
+
+
 - **Modelado:**
   - Implementar y entrenar al menos dos algoritmos de aprendizaje automático (ej: SVM, Logistic Regression).
   - Evaluar los modelos con métricas como F1-score, precisión, recall y matriz de confusión.
@@ -29,22 +43,6 @@ Para nosotros: Paso a paso o a cumplir qsyo
   - Justificar la selección del modelo final.
     - **Herramientas:** Google Docs/Word.
     - **Desafíos:** Comunicar claramente los resultados técnicos a un público no técnico.
-
----
-
-### Tareas del Ingeniero de Datos/Desarrollador
-
-- **Preparación de Datos:**
-  - Automatizar la limpieza y transformación de datos mediante pipelines.
-  - Implementar scripts para la extracción y carga de datos (ETL).
-    - **Herramientas:** Python (Pandas, Scikit-learn Pipelines).
-    - **Desafíos:** Garantizar que los pipelines sean eficientes y escalables.
-
-- **Implementación de un Algoritmo:**
-  - Implementar un algoritmo no visto en clase (ej: BERT, Random Forest).
-  - Evaluar el modelo y comparar los resultados con los modelos del Científico de Datos.
-    - **Herramientas:** Transformers (BERT con PyTorch/TensorFlow).
-    - **Desafíos:** Manejar la complejidad computacional de modelos avanzados.
 
 - **Gestión del Repositorio:**
   - Crear y organizar el repositorio GitHub para el proyecto.
