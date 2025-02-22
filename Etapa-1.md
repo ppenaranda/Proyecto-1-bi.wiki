@@ -7,7 +7,7 @@
 
 ## Sección 2: Entendimiento y Preparación de Datos
 ### Análisis Exploratorio
-` Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
+``` Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
 print(textos["Label"].value_counts(normalize=True))
 
 textos['Conteo'] = [len(x) for x in textos['Descripcion']]
@@ -16,7 +16,7 @@ textos['Max'] = [[max([len(x) for x in i.split(' ')])][0] for i in textos['Descr
 textos['Min'] = [[min([len(x) for x in i.split(' ')])][0] for i in textos['Descripcion']]
 
  Se realiza un perfilamiento de los datos con la librería pandas profiling
-textos.describe()`
+textos.describe()```
 
 - Distribución de clases: 60% fake news (0), 40% verdaderas (1).
 - Código: [Enlace al Jupyter Notebook].
@@ -26,10 +26,11 @@ textos.describe()`
 - Transformación de números: "2024" → "dos mil veinticuatro".
 
 ## Limpieza y Normalización de Texto para Modelado
-` Cargar stopwords en español
+``` Cargar stopwords en español
 stop_words = set(stopwords.words('spanish'))
 
  Preparación del texto eliminando caracteres especiales, pasando a minúsculas y eliminando stopwords
+
 def preprocessing(texto):
 
     if pd.isna(texto):
@@ -55,10 +56,10 @@ data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
 data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)
 
 data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
-data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)`
+data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)```
 
 ### Conteo de palabras en noticias falsas y verdaderas.
-`def palabras_frecuentes(textos, top_n=20):
+```def palabras_frecuentes(textos, top_n=20):
     vectorizer = CountVectorizer(stop_words=list(stop_words), max_features=top_n)
     X = vectorizer.fit_transform(textos)
     palabras = vectorizer.get_feature_names_out()
@@ -80,7 +81,7 @@ ax[1].set_title("Frecuencia en noticias verídicas")
 ax[1].invert_yaxis()
 
 plt.tight_layout()
-plt.show()`
+plt.show()```
 
 ![FrecuenciaPalabras](dddd)
 ## Sección 3: Modelado
