@@ -140,9 +140,9 @@ Noticias Verdaderas: Lenguaje formal y referencias institucionales ("informe", "
 
 # Sección 3: Modelado
 ### Algoritmos Implementados
-1. **Regresión Logística** (Estudiante A): Optimizado con `max_iter=1000`.
-3. **Naive Baytes** (Estudiante A).
-2. **Random Forest** (Estudiante B): 100 árboles, `random_state=42`.
+1. **Regresión Logística** (Alejandra Bravo): Optimizado con `max_iter=1000`.
+3. **Naive Baytes** (Alejandra Bravo).
+2. **Random Forest** (Pablo R Santiago Peñaranda): 100 árboles, `random_state=42`.
 
 ### Métricas
 ![Comparación de Modelos](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/comparacionModelos.png)
