@@ -7,7 +7,7 @@
 
 ## Sección 2: Entendimiento y Preparación de Datos
 ### Análisis Exploratorio
-`# Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
+` Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
 print(textos["Label"].value_counts(normalize=True))
 
 textos['Conteo'] = [len(x) for x in textos['Descripcion']]
@@ -15,7 +15,7 @@ textos['Moda'] = [st.mode([len(x) for x in i.split(' ')])[0] for i in textos['De
 textos['Max'] = [[max([len(x) for x in i.split(' ')])][0] for i in textos['Descripcion']]
 textos['Min'] = [[min([len(x) for x in i.split(' ')])][0] for i in textos['Descripcion']]
 
-# Se realiza un perfilamiento de los datos con la librería pandas profiling
+ Se realiza un perfilamiento de los datos con la librería pandas profiling
 textos.describe()`
 
 - Distribución de clases: 60% fake news (0), 40% verdaderas (1).
@@ -26,10 +26,10 @@ textos.describe()`
 - Transformación de números: "2024" → "dos mil veinticuatro".
 
 ## Limpieza y Normalización de Texto para Modelado
-`# Cargar stopwords en español
+` Cargar stopwords en español
 stop_words = set(stopwords.words('spanish'))
 
-# Preparación del texto eliminando caracteres especiales, pasando a minúsculas y eliminando stopwords
+ Preparación del texto eliminando caracteres especiales, pasando a minúsculas y eliminando stopwords
 def preprocessing(texto):
 
     if pd.isna(texto):
@@ -50,7 +50,7 @@ def preprocessing(texto):
 
     return " ".join(palabras_proc)
 
-# Aplicar limpieza a Titulo y Descripcion
+ Aplicar limpieza a Titulo y Descripcion
 data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
 data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)
 
@@ -65,11 +65,11 @@ data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)`
     frecuencias = X.toarray().sum(axis=0)
     return list(zip(palabras, frecuencias))
 
-# Obtener palabras más frecuentes
+ Obtener palabras más frecuentes
 palabras_falsas = palabras_frecuentes(data_t[data_t["Label"] == 0]["Descripcion"])
 palabras_verdaderas = palabras_frecuentes(data_t[data_t["Label"] == 1]["Descripcion"])
 
-# Graficar
+ Graficar
 fig, ax = plt.subplots(1, 2)
 ax[0].barh([p[0] for p in palabras_falsas], [p[1] for p in palabras_falsas])
 ax[0].set_title("Frecuencia en noticias falsas")
