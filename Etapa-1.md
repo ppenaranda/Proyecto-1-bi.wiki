@@ -1,15 +1,8 @@
 
 ## **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
-### **CanvasML Completo**  
-| **Tarea de Aprendizaje**         | **Decisiones**                                                                 |  
-|----------------------------------|-------------------------------------------------------------------------------|  
-| **Tipo de aprendizaje**          | Supervisado (clasificación binaria).                                          |  
-| **Resultados convertidos en acciones** | Etiquetado visual, reducción de alcance, alertas a equipos de fact-checking. |  
-| **Fuentes de datos**             | Bases de datos internas (noticias etiquetadas), periódicos en línea (Público, La Marea, El Común). |  
-| **Ingeniería de características**| Tokenización, TF-IDF, eliminación de stopwords, conversión de números a texto. |  
-| **Modelos utilizados**           | Regresión Logística, Naive Bayes, Random Forest.                              |  
-| **Métricas de monitoreo**        | Precisión, Recall, F1-Score, tasa de falsos positivos.                        |  
+### **CanvasML 
 
+![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/ML%20CANVAS.png)
 ---
 
 ## **Sección 2: Entendimiento y Preparación de Datos**  
