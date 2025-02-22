@@ -112,11 +112,11 @@ def palabras_frecuentes(textos, top_n=20):
     frecuencias = X.toarray().sum(axis=0)
     return list(zip(palabras, frecuencias))
 
- Obtener palabras más frecuentes
+ #Obtener palabras más frecuentes
 palabras_falsas = palabras_frecuentes(data_t[data_t["Label"] == 0]["Descripcion"])
 palabras_verdaderas = palabras_frecuentes(data_t[data_t["Label"] == 1]["Descripcion"])
 
- Graficar
+ #Graficar
 fig, ax = plt.subplots(1, 2)
 ax[0].barh([p[0] for p in palabras_falsas], [p[1] for p in palabras_falsas])
 ax[0].set_title("Frecuencia en noticias falsas")
