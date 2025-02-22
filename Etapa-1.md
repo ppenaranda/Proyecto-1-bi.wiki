@@ -21,7 +21,7 @@
 2. **Random Forest** (Estudiante B): 100 árboles, `random_state=42`.
 
 ### Métricas
-![Comparación de Modelos](/media/metricas.png)
+![Comparación de Modelos](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/comparacionModelos.png)
 
 
 Modelo | Accuracy | Precision (Clase 0) | Recall (Clase 1) | F1-Score (Macro)
