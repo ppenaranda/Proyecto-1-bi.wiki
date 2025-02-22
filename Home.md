@@ -1,5 +1,5 @@
 # Proyecto: Noticias falsas en política
-Integrantes:
+### Integrantes:
 - Alejandra Bravo
 - Pablo R Santiago Peñaranda Urbina
 
