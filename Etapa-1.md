@@ -214,7 +214,9 @@ Aunque Random Forest tiene Mejor F1-Score, Regresión tiene mejor recall para cl
 
 ---
 
-## **c. Datos de Prueba con Predicciones**  
+## **c. Datos de Prueba con Predicciones**
+  [Descargar archivo de prueba](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/Data/fake_news_test.csv)
+  [Descargar archivo de prueba predecido](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/Data/fake_news_test_predicted.csv)
 ### **Estructura del Archivo Entregado**  
 ```csv  
 Titulo, Descripcion, texto, Label  
