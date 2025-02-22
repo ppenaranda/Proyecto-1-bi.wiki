@@ -94,7 +94,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![FrecuenciaPalabras](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/comparacionModelos.png)
+![FrecuenciaPalabras](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/frecuenciasPalabras.png)
 
 # Sección 3: Modelado
 ### Algoritmos Implementados
