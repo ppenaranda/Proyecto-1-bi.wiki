@@ -35,42 +35,70 @@ Transformaciones Clave:
 
 - Conversión de números: "2023" → "dosmilveintitrés".
 
-- Eliminación de stopwords: 300+ palabras irrelevantes removidas.
+- Eliminación de stopwords y palabras irrelevantes.
 
 ## Limpieza y Normalización de Texto para Modelado
 
 ``` 
-Cargar stopwords en español
+# Cargar stopwords en español
+
+
 stop_words = set(stopwords.words('spanish'))
 
- Preparación del texto eliminando caracteres especiales, pasando a minúsculas y eliminando stopwords
+def limpiar_texto(texto):
+    # Convertir a string por seguridad
+    texto = str(texto)
+    
+    # Eliminar URLs y menciones
+    texto = re.sub(r'http\S+|www\S+|https\S+|@\w+|#\w+', '', texto, flags=re.MULTILINE)
+    
+    # Eliminar caracteres especiales excepto letras, números y espacios
+    texto = re.sub(r'[^\w\sáéíóúñÁÉÍÓÚÑ]', '', texto)
+    
+    # Eliminar números adjuntos a palabras (ej: covid19)
+    texto = re.sub(r'\b\d+[a-z]+\b|\b[a-z]+\d+\b', '', texto)
+    
+    # Eliminar espacios múltiples
+    return re.sub(r'\s+', ' ', texto).strip()
 
 def preprocessing(texto):
-
     if pd.isna(texto):
         return ""
 
-    texto = texto.lower()  # Pasar a minúsculas
-    texto = re.sub(r'[^\w\s]', '', texto)  # Eliminar caracteres especiales y puntuación
-    texto = re.sub(r'[^\x00-\x7F]+', '', texto)  # Eliminar caracteres no ASCII
-    palabras = word_tokenize(texto)  # Tokenizar palabras
+    # Aplicar limpieza profunda
+    texto = limpiar_texto(texto)
+    
+    # Pasar a minúsculas
+    texto = texto.lower()
+    
+    # Tokenización mejorada
+    palabras = word_tokenize(texto, language='spanish')
+    
     palabras_proc = []
-
     for palabra in palabras:
-        if palabra.isdigit():  # Pasar numero a texto
-            palabra_texto = num2words(int(palabra), lang='es')
-            palabras_proc.append(palabra_texto)
-        elif palabra not in stop_words:  # Eliminar stopwords
+        # Manejar números (incluyendo decimales)
+        if re.match(r'^[\d,\.]+$', palabra):
+            try:
+                # Convertir a float si tiene decimales
+                num = float(palabra.replace(',', '.'))
+                palabra_texto = num2words(num, lang='es')
+                palabras_proc.append(palabra_texto)
+            except:
+                continue
+        elif palabra not in stop_words and len(palabra) > 1:  # Filtrar stopwords y caracteres sueltos
             palabras_proc.append(palabra)
-
+    
     return " ".join(palabras_proc)
 
- Aplicar limpieza a Titulo y Descripcion
+# Aplicar limpieza a Titulo y Descripcion (versión mejorada)
 data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
+data_t["Descripcion"] = data_t["Descripcion"].fillna("").apply(preprocessing)
+
+# Aplicar doble limpieza para garantizar consistencia (como en el original)
+data_t["Titulo"] = data_t["Titulo"].apply(preprocessing)
 data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)
 
-data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
-data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)
+data_t.head()
 
 ```
 
