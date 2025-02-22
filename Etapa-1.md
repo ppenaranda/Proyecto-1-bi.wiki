@@ -1,11 +1,11 @@
 
-## **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
+# **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
 ### **CanvasML**
 
 ![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/ML%20CANVAS.png)
 ---
 
-## Sección 2: Entendimiento y Preparación de Datos
+# Sección 2: Entendimiento y Preparación de Datos
 ### Análisis Exploratorio
 ```
  Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
@@ -95,7 +95,8 @@ plt.show()
 ```
 
 ![FrecuenciaPalabras](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/comparacionModelos.png)
-## Sección 3: Modelado
+
+# Sección 3: Modelado
 ### Algoritmos Implementados
 1. **Regresión Logística** (Estudiante A): Optimizado con `max_iter=1000`.
 3. **Naive Baytes** (Estudiante A).
