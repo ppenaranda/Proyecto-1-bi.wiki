@@ -7,6 +7,17 @@
 
 ## Sección 2: Entendimiento y Preparación de Datos
 ### Análisis Exploratorio
+`# Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
+print(textos["Label"].value_counts(normalize=True))
+
+textos['Conteo'] = [len(x) for x in textos['Descripcion']]
+textos['Moda'] = [st.mode([len(x) for x in i.split(' ')])[0] for i in textos['Descripcion']]
+textos['Max'] = [[max([len(x) for x in i.split(' ')])][0] for i in textos['Descripcion']]
+textos['Min'] = [[min([len(x) for x in i.split(' ')])][0] for i in textos['Descripcion']]
+
+# Se realiza un perfilamiento de los datos con la librería pandas profiling
+textos.describe()`
+
 - Distribución de clases: 60% fake news (0), 40% verdaderas (1).
 - Código: [Enlace al Jupyter Notebook].
 
@@ -14,6 +25,64 @@
 - Eliminación de stopwords: "de", "y", "el".
 - Transformación de números: "2024" → "dos mil veinticuatro".
 
+## Limpieza y Normalización de Texto para Modelado
+`# Cargar stopwords en español
+stop_words = set(stopwords.words('spanish'))
+
+# Preparación del texto eliminando caracteres especiales, pasando a minúsculas y eliminando stopwords
+def preprocessing(texto):
+
+    if pd.isna(texto):
+        return ""
+
+    texto = texto.lower()  # Pasar a minúsculas
+    texto = re.sub(r'[^\w\s]', '', texto)  # Eliminar caracteres especiales y puntuación
+    texto = re.sub(r'[^\x00-\x7F]+', '', texto)  # Eliminar caracteres no ASCII
+    palabras = word_tokenize(texto)  # Tokenizar palabras
+    palabras_proc = []
+
+    for palabra in palabras:
+        if palabra.isdigit():  # Pasar numero a texto
+            palabra_texto = num2words(int(palabra), lang='es')
+            palabras_proc.append(palabra_texto)
+        elif palabra not in stop_words:  # Eliminar stopwords
+            palabras_proc.append(palabra)
+
+    return " ".join(palabras_proc)
+
+# Aplicar limpieza a Titulo y Descripcion
+data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
+data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)
+
+data_t["Titulo"] = data_t["Titulo"].fillna("").apply(preprocessing)
+data_t["Descripcion"] = data_t["Descripcion"].apply(preprocessing)`
+
+### Conteo de palabras en noticias falsas y verdaderas.
+`def palabras_frecuentes(textos, top_n=20):
+    vectorizer = CountVectorizer(stop_words=list(stop_words), max_features=top_n)
+    X = vectorizer.fit_transform(textos)
+    palabras = vectorizer.get_feature_names_out()
+    frecuencias = X.toarray().sum(axis=0)
+    return list(zip(palabras, frecuencias))
+
+# Obtener palabras más frecuentes
+palabras_falsas = palabras_frecuentes(data_t[data_t["Label"] == 0]["Descripcion"])
+palabras_verdaderas = palabras_frecuentes(data_t[data_t["Label"] == 1]["Descripcion"])
+
+# Graficar
+fig, ax = plt.subplots(1, 2)
+ax[0].barh([p[0] for p in palabras_falsas], [p[1] for p in palabras_falsas])
+ax[0].set_title("Frecuencia en noticias falsas")
+ax[0].invert_yaxis()
+
+ax[1].barh([p[0] for p in palabras_verdaderas], [p[1] for p in palabras_verdaderas])
+ax[1].set_title("Frecuencia en noticias verídicas")
+ax[1].invert_yaxis()
+
+plt.tight_layout()
+plt.show()`
+
+![FrecuenciaPalabras](dddd)
 ## Sección 3: Modelado
 ### Algoritmos Implementados
 1. **Regresión Logística** (Estudiante A): Optimizado con `max_iter=1000`.
