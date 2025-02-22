@@ -20,6 +20,7 @@ textos['Min'] = [[min([len(x) for x in i.split(' ')])][0] for i in textos['Descr
 textos.describe()
 
 ```
+![Descrbe](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/describeDatos.png)
 
 - Distribución de clases: 60% fake news (0), 40% verdaderas (1).
 - Código: [Enlace al Jupyter Notebook].
@@ -93,7 +94,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-![FrecuenciaPalabras](dddd)
+![FrecuenciaPalabras](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/comparacionModelos.png)
 ## Sección 3: Modelado
 ### Algoritmos Implementados
 1. **Regresión Logística** (Estudiante A): Optimizado con `max_iter=1000`.
