@@ -39,7 +39,7 @@ Transformaciones Clave:
 
 ## Limpieza y Normalización de Texto para Modelado
 
-``` 
+```python 
 # Cargar stopwords en español
 
 
@@ -104,7 +104,7 @@ data_t.head()
 
 ### Conteo de palabras en noticias falsas y verdaderas.
 
-```
+```python
 def palabras_frecuentes(textos, top_n=20):
     vectorizer = CountVectorizer(stop_words=list(stop_words), max_features=top_n)
     X = vectorizer.fit_transform(textos)
