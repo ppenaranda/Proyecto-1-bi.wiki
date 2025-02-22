@@ -252,7 +252,7 @@ Titulo, Descripcion, texto, Label
    Uso de algunas funciones o métodos y generación de expresiones regulares.
 - **Depuración asistida**
 
-###Distribución de Puntos (100 puntos totales)
+### Distribución de Puntos (100 puntos totales)
 Integrante | Puntos | Criterios
 -- | -- | --
 Pablo R Santiago Peñaranda Urbina | 50 | Participación en la formalización de entregables del proyecto y código
