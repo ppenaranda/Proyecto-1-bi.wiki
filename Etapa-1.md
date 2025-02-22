@@ -224,42 +224,32 @@ Titulo, Descripcion, texto, Label
 "Alerta de fraude electoral", "Descripción procesada...", "texto limpio combinado...", 0  
 "Informe sobre crecimiento económico", "Datos oficiales del DANE...", "texto limpio combinado...", 1  
 
-# **Sección 5: Trabajo en Equipo**
+
 ```
 ---
-
+# **Sección 5: Trabajo en Equipo**
 ## **Roles y Distribución de Tareas**
 
 | **Integrante** | **Roles**               | **Tareas Principales**                                                                 | **Horas Dedicadas** | **Algoritmo Trabajado**       |
 |----------------|-------------------------|---------------------------------------------------------------------------------------|---------------------|-------------------------------|
-| Juan Pérez     | Líder de Proyecto       | Coordinación de reuniones, gestión de entregas, resolución de conflictos              | 35 horas            | Regresión Logística           |
-| María Gómez    | Líder de Datos          | Limpieza de datos, gestión del repositorio Git, documentación técnica                 | 40 horas            | Naive Bayes                   |
-| Carlos Rojas   | Líder de Analítica      | Optimización de modelos, validación métricas, implementación de TF-IDF                | 45 horas            | Random Forest                 |
+| Alejandra Bravo    | Líder de Datos  y Análitica        | Limpieza de datos, gestión del repositorio Git, documentación técnica, desarrollo de modelos  | 15 horas            | Regresión Logística  y Naive Bayes |
+| Pablo R Santiago Peñaranda Urbina   | Líder de Proyecto y Analítica  | Desarrollo de modelos, comparación de modelos y estadistica. Dirección de entregas | 15 horas | Random Forest |
 
 ---
 
 ## **Retos y Soluciones**
 
 ### **Principales Desafíos**
-1. **Integración de datos dispersos** (María):  
-   - *Problema*: Inconsistencias en formatos de fechas y fuentes múltiples.  
-   - *Solución*: Estandarización con expresiones regulares y pipeline de preprocesamiento automatizado.  
+1. **Tokenización** (Pablo):  
+   - *Problema*: Problemas con algunos términos en la tokenización.
+   - *Solución*: Limpieza profunda del texto eliminando ULRs, caracteres especiales, menciones.  
 
-2. **Sobreajuste en Random Forest** (Carlos):  
-   - *Problema*: Accuracy del 98% en entrenamiento vs 89% en validación.  
-   - *Solución*: Ajuste de `max_depth=10` y aumento de `min_samples_leaf=15`.  
-
-3. **Coordinación de horarios** (Juan):  
-   - *Problema*: Dificultad para sincronizar reuniones con 3 zonas horarias.  
-   - *Solución*: Uso de Doodle para votación y grabación de sesiones asincrónicas.  
 
 ---
 
 ## **Uso de ChatGPT en el Proyecto**
 - **Generación de código base**:  
-  ```python
-  # Prompt usado: "Cómo implementar GridSearchCV para Random Forest en sklearn"
-
+   Uso de algunas funciones o métodos y generación de expresiones regulares.
 <html>
 <body>
 <!--StartFragment--><ul style="margin: calc(var(--ds-md-zoom)*12px)0; padding-left: calc(var(--ds-md-zoom)*24px); color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li><p style="margin: 0px 0px 4px; font-size: var(--ds-md-font-size); line-height: var(--ds-md-line-height);"><strong>Depuración asistida</strong>:</p><ul style="margin-top: 4px; margin-right: ; margin-bottom: 0px; margin-left: ; padding-left: calc(var(--ds-md-zoom)*24px);"><li><p style="margin-top: 0px; margin-right: 0px; margin-bottom: 0px !important; margin-left: 0px; font-size: var(--ds-md-font-size); line-height: var(--ds-md-line-height);">Resolución de error<span> </span><code style="font-size: 0.875em; font-weight: var(--ds-font-weight-strong); font-family: var(--ds-font-family-code); background-color: var(--ds-md-inline-code-color,#ececec); border-radius: 4px; padding: 0.15rem 0.3rem;">Unknown label type: 'continuous'</code><span> </span>en Naive Bayes.</p></li></ul></li><li style="margin-top: 4px;"><p style="margin: 0px 0px 4px; font-size: var(--ds-md-font-size); line-height: var(--ds-md-line-height);"><strong>Optimización de documentación</strong>:</p><ul style="margin-top: 4px; margin-right: ; margin-bottom: 0px; margin-left: ; padding-left: calc(var(--ds-md-zoom)*24px);"><li><p style="margin-top: 0px; margin-right: 0px; margin-bottom: 0px !important; margin-left: 0px; font-size: var(--ds-md-font-size); line-height: var(--ds-md-line-height);">Redacción de justificaciones técnicas para el CanvasML.</p></li></ul></li></ul><hr style="height: 1px; margin: calc(var(--ds-md-zoom)*12px)0; background: rgb(var(--ds-rgb-label-3)); border: none; display: block; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><h2 style="font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*20px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong>Distribución de Puntos (100 puntos totales)</strong></h2>
