@@ -107,9 +107,9 @@ plt.show()
 
 Modelo | Accuracy | Precision (Clase 0) | Recall (Clase 1) | F1-Score (Macro)
 -- | -- | -- | -- | --
-Regresión Logística | 0.899 | 0.941 | 0.963 | 0.894
+Regresión Logística | 0.899 | **0.941** | **0.963** | 0.894
 Naive Bayes | 0.863 | 0.956 | 0.977 | 0.852
-Random Forest | 0.927 | 0.945 | 0.962 | 0.925
+Random Forest | **0.927** | 0.945 | 0.962 | **0.925**
 
 
 ## Sección 4: Resultados
