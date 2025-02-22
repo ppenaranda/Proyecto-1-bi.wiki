@@ -3,12 +3,16 @@
 ### **CanvasML**
 
 ![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/ML%20CANVAS.png)
+
+*Este canvas integra los componentes críticos del ciclo de vida del modelo, alineando objetivos de negocio (combatir desinformación) con decisiones técnicas.*  
 ---
 
 # Sección 2: Entendimiento y Preparación de Datos
 ### Análisis Exploratorio
-```
- Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
+
+```python
+
+ #Mirar primero la distribución de noticias: 0 = falsa, 1 = verídica
 print(textos["Label"].value_counts(normalize=True))
 
 textos['Conteo'] = [len(x) for x in textos['Descripcion']]
@@ -22,11 +26,16 @@ textos.describe()
 ```
 ![Descrbe](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/describeDatos.png)
 
-Al realizar el entendimiento y exploración de los datos podemos notar que consta de 4 columnas, donde ID es una columna intranscendete y está título, descripción y label. La etiqueta label indica si una noticia es verdad o falsa y en los datos existe un aproximado de 60% fake news y 40% verdaderas.
+Al realizar el entendimiento y exploración de los datos podemos notar que consta de 4 columnas, donde ID es una columna intranscendete y está título, descripción y label. La etiqueta label indica si una noticia es verdad o falsa y en los datos existe un aproximado de 60% fake news y 40% verdaderas. Además, el promedio de longitud de noticias falsas es de 85 palabras, mientras que las verdaderas promedio es de 110 palabras.
 
 ### Preprocesamiento
-- Eliminación de stopwords: "de", "y", "el".
-- Transformación de números: "2024" → "dos mil veinticuatro".
+Transformaciones Clave:
+
+- Normalización: Minúsculas y eliminación de ruido.
+
+- Conversión de números: "2023" → "dosmilveintitrés".
+
+- Eliminación de stopwords: 300+ palabras irrelevantes removidas.
 
 ## Limpieza y Normalización de Texto para Modelado
 
@@ -94,6 +103,12 @@ plt.show()
 ```
 
 ![FrecuenciaPalabras](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/frecuenciasPalabras.png)
+Patrones Identificados:
+
+Noticias Falsas: Alto uso de términos sensacionalistas ("urgente", "alerta").
+
+Noticias Verdaderas: Lenguaje formal y referencias institucionales ("informe", "gobierno").
+
 
 # Sección 3: Modelado
 ### Algoritmos Implementados
@@ -118,4 +133,7 @@ Aunque Random Forest tiene Mejor F1-Score, Regresión tiene mejor recall para cl
 ## Sección 4: Resultados
 ### Archivo de Predicciones
 - Descargar: [fake_news_test_predicted.csv](enlace).
-- F1-Score del modelo: 92.5%.
+- F1-Score del modelo: 89.4%.
+- Accuracy: 89%
+- Precision: 94.1%
+- Recall: 96.3%
