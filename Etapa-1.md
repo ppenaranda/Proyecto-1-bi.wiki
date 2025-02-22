@@ -22,8 +22,7 @@ textos.describe()
 ```
 ![Descrbe](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/describeDatos.png)
 
-- Distribución de clases: 60% fake news (0), 40% verdaderas (1).
-- Código: [Enlace al Jupyter Notebook].
+Al realizar el entendimiento y exploración de los datos podemos notar que consta de 4 columnas, donde ID es una columna intranscendete y está título, descripción y label. La etiqueta label indica si una noticia es verdad o falsa y en los datos existe un aproximado de 60% fake news y 40% verdaderas.
 
 ### Preprocesamiento
 - Eliminación de stopwords: "de", "y", "el".
@@ -112,6 +111,9 @@ Regresión Logística | 0.899 | **0.941** | **0.963** | 0.894
 Naive Bayes | 0.863 | 0.956 | 0.977 | 0.852
 Random Forest | **0.927** | 0.945 | 0.962 | **0.925**
 
+Decidimos elegir para el modelo la **Regresión Logística** por varios factores. Empezando con que hace fácil la interpretabilidad para los interesados en el objetivo del negocio y tiene una velocidad y costo Computacional menor a comparación de otra opción que fue Random Forest. A su vez es bastante útil inferencialmente para aplicaciones en tiempo real.
+
+Aunque Random Forest tiene Mejor F1-Score, Regresión tiene mejor recall para clase 1, lo que nos permite minimizar falsos negativos, menor riesgo de Overfitting y donde se busca la transparencia.
 
 ## Sección 4: Resultados
 ### Archivo de Predicciones
