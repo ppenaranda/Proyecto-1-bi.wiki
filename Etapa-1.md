@@ -2,7 +2,7 @@
 ## **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
 ### **CanvasML**
 
-![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/ML%20CANVAS.png)
+![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/images/ML%20CANVAS.png)
 ---
 
 ## Sección 2: Entendimiento y Preparación de Datos
