@@ -1,6 +1,6 @@
 
 ## **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
-### **CanvasML 
+### **CanvasML**
 
 ![ML CANVAS](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/ML%20CANVAS.png)
 ---
