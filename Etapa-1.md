@@ -1,13 +1,3 @@
-# Esquema para la Entrega del Proyecto de Detección de Noticias Falsas
-
----
-
-## **Portada**  
-- Título del proyecto.  
-- Nombres de los integrantes del grupo.  
-- Curso, semestre y fecha de entrega.  
-
----
 
 ## **Sección 1: Documentación del Proceso de Aprendizaje Automático**  
 ### **CanvasML Completo**  
