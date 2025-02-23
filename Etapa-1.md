@@ -226,6 +226,7 @@ Titulo, Descripcion, texto, Label
 
 
 ```
+### [Video Etapa 1](https://youtu.be/-FHz9etY4tY)
 ---
 # **Sección 5: Trabajo en Equipo**
 ## **Roles y Distribución de Tareas**
