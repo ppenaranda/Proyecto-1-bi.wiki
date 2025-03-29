@@ -62,8 +62,8 @@ Se utilizó **FastAPI** para crear dos endpoints:
 ### 4.1 Roles y distribución  
 | Integrante | Roles                                  | Tareas principales                          | Horas invertidas |  
 |------------|----------------------------------------|---------------------------------------------|------------------|  
-| Juan Pérez | Líder de proyecto, Ingeniero de datos | Pipeline, API, persistencia del modelo.     | 35               |  
-| María Gómez| Ingeniera de software                 | Desarrollo de la app web, video, documentación. | 40               |  
+| Pablo R Santiago Peñaranda Urbina | Líder de proyecto, Ingeniero de software responsable del diseño de la aplicación y resultados | API, video, documentación.      | 40            |  
+| Alejandra Bravo| Ingeniero de software responsable de desarrollar la aplicación final, Ingeniera de datos                 | Desarrollo de la app web, persistencia del modelo, Pipeline. | 40               |  
 
 ### 4.2 Distribución de puntos  
 - **Juan**: 55 puntos (gestión técnica y automatización).  
