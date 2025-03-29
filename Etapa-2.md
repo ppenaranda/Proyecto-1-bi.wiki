@@ -1,16 +1,16 @@
 <html>
-<body>
-<!--StartFragment--><html><head></head><body><p>A continuación se presenta el informe actualizado de la Etapa 2, complementado con el desarrollo realizado en esta fase:</p>
-<hr>
-<h1>Etapa 2: Automatización y uso de modelos de analítica de textos</h1>
-<hr>
-<h2>Sección 1: Proceso de automatización</h2>
-<h3>1.1 Descripción del proceso</h3>
-<p>Se implementó un pipeline automatizado utilizando <strong>scikit-learn</strong> para preprocesar los datos (limpieza de texto, tokenización, vectorización TF-IDF) y entrenar el modelo seleccionado en la Etapa 1.<br>
-El pipeline se define de la siguiente forma:</p>
-<pre><code class="language-python">
+A continuación se presenta el informe actualizado de la Etapa 2, complementado con el desarrollo realizado en esta fase:
+
+# Etapa 2: Automatización y uso de modelos de analítica de textos
+
+## Sección 1: Proceso de automatización
+### 1.1 Descripción del proceso
+<p>Se implementó un pipeline automatizado utilizando scikit-learn para preprocesar los datos (limpieza de texto, tokenización, vectorización TF-IDF) y entrenar el modelo seleccionado en la Etapa 1.
+El pipeline se define de la siguiente forma:
 
 ´´´python
+
+
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -33,38 +33,32 @@ data_test.to_csv(output_path, index=False, sep=';')
 joblib.dump(modelo_final, "modelo_pipeline.pkl")
 
 print(f"Archivo generado: {output_path}")
-</code></pre>
-<p>Se persistió el pipeline en formato <code inline="">.pkl</code> utilizando <code inline="">joblib</code>, lo que permite la carga y uso del modelo en cualquier momento para la realización de predicciones o re-entrenamiento.</p>
-<h3>1.2 Desarrollo de la API</h3>
-<p>Se creó una API REST utilizando <strong>FastAPI</strong> que incluye dos endpoints:</p>
-<ul>
-<li>
-<p><strong>Endpoint de predicción</strong>:</p>
-<ul>
-<li>
-<p>Recibe un JSON con textos y devuelve predicciones (etiqueta "Falsa" o "Verdadera") junto con la probabilidad asociada para cada clase.</p>
-</li>
-<li>
-<p>Ejemplo de entrada:</p>
-<pre><code class="language-json">{ "textos": ["Ejemplo de noticia política..."] }
-</code></pre>
-</li>
-</ul>
-</li>
-<li>
-<p><strong>Endpoint de re-entrenamiento</strong>:</p>
-<ul>
-<li>
-<p>Recibe un JSON con nuevos textos y sus etiquetas.</p>
-</li>
-<li>
-<p>Actualiza el modelo (reentrenamiento incremental) y retorna métricas de evaluación (Precision, Recall y F1-score) para el nuevo modelo.</p>
-</li>
-</ul>
-</li>
-</ul>
-<p>El código implementado es el siguiente:</p>
-<pre><code class="language-python">
+´´´
+
+
+Se persistió el pipeline en formato <code inline="">.pkl utilizando <code inline="">joblib, lo que permite la carga y uso del modelo en cualquier momento para la realización de predicciones o re-entrenamiento.
+### 1.2 Desarrollo de la API
+Se creó una API REST utilizando <strong>FastAPI</strong> que incluye dos endpoints:
+
+Endpoint de predicción:
+
+Recibe un JSON con textos y devuelve predicciones (etiqueta "Falsa" o "Verdadera") junto con la probabilidad asociada para cada clase.
+
+Ejemplo de entrada:
+
+´´´json
+
+{ "textos": ["Ejemplo de noticia política..."] }
+
+´´´
+
+Endpoint de re-entrenamiento:
+
+Recibe un JSON con nuevos textos y sus etiquetas.
+
+Actualiza el modelo (reentrenamiento incremental) y retorna métricas de evaluación (Precision, Recall y F1-score) para el nuevo modelo.
+
+El código implementado es el siguiente:
 
 ´´´python
 
@@ -126,8 +120,9 @@ def reentrenar_modelo(data: ReentrenamientoEntrada):
         "recall": reporte["weighted avg"]["recall"],
         "f1_score": reporte["weighted avg"]["f1-score"]
     }
-</code></pre>
-<h3>1.3 Estrategias de re-entrenamiento</h3>
+´´´
+
+### 1.3 Estrategias de re-entrenamiento
 <p>Se evaluaron tres estrategias de re-entrenamiento:</p>
 
 Estrategia | Descripción | Ventaja | Desventaja
@@ -190,6 +185,7 @@ Se implementó un pipeline automatizado utilizando **scikit-learn** para preproc
 El pipeline se define de la siguiente forma:
 
 ```python
+
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -212,6 +208,7 @@ data_test.to_csv(output_path, index=False, sep=';')
 joblib.dump(modelo_final, "modelo_pipeline.pkl")
 
 print(f"Archivo generado: {output_path}")
+
 ```
 
 Se persistió el pipeline en formato `.pkl` utilizando `joblib`, lo que permite la carga y uso del modelo en cualquier momento para la realización de predicciones o re-entrenamiento.
@@ -233,6 +230,7 @@ Se creó una API REST utilizando **FastAPI** que incluye dos endpoints:
 El código implementado es el siguiente:
 
 ```python
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import List
@@ -291,6 +289,7 @@ def reentrenar_modelo(data: ReentrenamientoEntrada):
         "recall": reporte["weighted avg"]["recall"],
         "f1_score": reporte["weighted avg"]["f1-score"]
     }
+
 ```
 
 ### 1.3 Estrategias de re-entrenamiento  
