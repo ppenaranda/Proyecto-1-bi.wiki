@@ -8,7 +8,10 @@
 <h3>1.1 Descripción del proceso</h3>
 <p>Se implementó un pipeline automatizado utilizando <strong>scikit-learn</strong> para preprocesar los datos (limpieza de texto, tokenización, vectorización TF-IDF) y entrenar el modelo seleccionado en la Etapa 1.<br>
 El pipeline se define de la siguiente forma:</p>
-<pre><code class="language-python">from sklearn.pipeline import Pipeline
+<pre><code class="language-python">
+
+´´´python
+from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 import joblib
@@ -61,7 +64,11 @@ print(f"Archivo generado: {output_path}")
 </li>
 </ul>
 <p>El código implementado es el siguiente:</p>
-<pre><code class="language-python">from fastapi import FastAPI
+<pre><code class="language-python">
+
+´´´python
+
+from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import List
 import joblib
