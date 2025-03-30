@@ -1,6 +1,4 @@
-A continuación se presenta el informe actualizado de la Etapa 2, complementado con el desarrollo realizado en esta fase:
 
----
 
 # Etapa 2: Automatización y uso de modelos de analítica de textos
 
