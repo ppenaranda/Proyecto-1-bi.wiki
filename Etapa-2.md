@@ -229,8 +229,8 @@ if entrenar:
 | Alejandra Bravo                             | Ingeniera de software y de datos                                                             | Desarrollo de la aplicación web (Streamlit), persistencia del modelo y pipeline. | 40               |
 
 ### 4.2 Distribución de puntos  
-- **Juan**: 55 puntos (gestión técnica y automatización).  
-- **María**: 45 puntos (diseño de interfaz y comunicación de resultados).  
+- **Pablo Santiago Peñaranda Urbina**: 50 puntos (Documentación, video y desarrollo de la API).  
+- **Alejandra Bravo**: 50 puntos (Pipeline, diseño de la UI, video).  
 
 ### 4.3 Mejoras para futuras etapas  
 - Implementar autenticación en la API.  
@@ -241,10 +241,6 @@ if entrenar:
 
 ## Repositorio
 
-- **Enlace al repositorio**: [[github.com/proyecto-fake-news](https://github.com/proyecto-fake-news)](https://github.com/proyecto-fake-news)  
+- **Enlace al repositorio**: [Repositorio Proyecto FakeNews](https://github.com/ppenaranda/Proyecto-1-bi) 
 - **Estructura**:  
-  ```bash
-  /model      # Archivos .pkl y pipelines (incluye 'modelo_pipeline.pkl')
-  /app        # Código de la API (main.py) y aplicación web (app.py)
-  /data       # Conjuntos de datos procesados y resultados (e.g., fake_news_test_predicted.csv)
-  ```
+
