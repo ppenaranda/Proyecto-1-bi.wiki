@@ -210,13 +210,7 @@ if entrenar:
 
 ## Sección 3: Resultados y video
 
-### 3.1 Demostración en video ([[Enlace al video](https://ejemplo.com/)](https://ejemplo.com))  
-- **Contenido del video**:  
-  1. Clasificación de una noticia de ejemplo.  
-  2. Explicación de las palabras clave detectadas.  
-  3. Simulación de re-entrenamiento con nuevos datos.  
-- **Impacto en Colombia**: Se destaca la reducción de la difusión de desinformación, especialmente en períodos críticos como procesos electorales, lo que apoya la toma de decisiones informada en el ámbito periodístico y gubernamental.
-
+### 3.1 Demostración en video
 ---
 
 ## Sección 4: Trabajo en equipo
@@ -242,5 +236,5 @@ if entrenar:
 ## Repositorio
 
 - **Enlace al repositorio**: [Repositorio Proyecto FakeNews](https://github.com/ppenaranda/Proyecto-1-bi) 
-- **Estructura**:  
+- **Enlace NoteBook**:   [NoteBook](https://github.com/ppenaranda/Proyecto-1-bi/blob/main/Notebook/Proyecto1.ipynb)
 
