@@ -209,6 +209,7 @@ if entrenar:
 ## Sección 3: Resultados y video
 
 ### 3.1 Demostración en video
+[Enlace Video Etapa 2](https://youtu.be/77l4D7m_c08)
 ---
 
 ## Sección 4: Trabajo en equipo
